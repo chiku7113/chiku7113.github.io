@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Daily Update — Tech, AI, Creator Channels & School News</title>
+<meta name="description" content="Daily Tech & AI podcast, new faceless creator channels, and school & CBSE updates. Updated every day at 8 PM IST.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#111111; --muted:#5a5a5a; --faint:#8a8a8a; --line:#e3e0d8;
+    --paper:#fbfaf7; --accent:#b3001b; --soft:#f4f1ea; --navy:#101623;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Top strip */
+  .topbar{background:var(--navy);color:#cfd6e4;border-bottom:none;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px}
+  .topbar .live{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+  .topbar .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+
+  /* Masthead */
+  .masthead{text-align:center;padding:44px 0 26px;background:linear-gradient(180deg,#fff,transparent);border-bottom:3px double var(--ink)}
+  .masthead h1{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(44px,8vw,76px);letter-spacing:-.01em;line-height:1}
+  .masthead p{margin-top:10px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+  /* Nav */
+  nav{border-bottom:1px solid var(--ink);position:sticky;top:0;background:var(--paper);z-index:10}
+  nav .wrap{display:flex;gap:28px;justify-content:center;padding-top:12px;padding-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+  nav a{padding:2px 0;border-bottom:2px solid transparent}
+  nav a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+
+  main{padding:36px 0 10px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin:48px 0 22px}
+  .section-head h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,4vw,36px);font-weight:800}
+  .section-head span{font-size:12px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+  /* Lead story */
+  .lead{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
+  .lead h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:800;margin:12px 0 16px}
+  .lead .standfirst{font-family:'Source Serif 4',Georgia,serif;font-size:19px;line-height:1.55;color:#333}
+  .lead .meta{margin-top:16px;font-size:12px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+  .player{background:var(--navy);color:#fff;border:none;padding:28px;box-shadow:0 18px 40px rgba(16,22,35,.25)} .player .label{color:#9fb0cc} .player .when{color:#cfd6e4} .player .note{color:#aeb9cf;border-top-color:#2a3448} .player .bar{background:#2a3448} .player .times{color:#8fa0bd}
+  .player .label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .player .ep{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:800;margin:10px 0 6px;line-height:1.2}
+  .player .when{font-size:14px;color:var(--muted);line-height:1.5}
+  .player .bar{height:4px;background:#ddd6c8;margin:20px 0 8px;position:relative}
+  .player .bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:0;background:var(--accent)}
+  .player .times{display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
+  .player .note{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:14px}
+
+  /* Channels */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .col h3{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
+  .channel{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 12px;border:1px solid var(--line);background:#fff;margin-bottom:10px;transition:.15s} .channel:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.07);border-color:#d8d2c4}
+  .channel:hover{background:#fff}
+  .channel .name{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:600}
+  .channel:hover .name{color:var(--accent)}
+  .channel .cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:right;white-space:nowrap}
+  .section-note{margin-top:18px;font-size:14px;color:var(--muted);font-style:italic;font-family:'Source Serif 4',Georgia,serif}
+
+  /* News briefs */
+  .brief{display:grid;grid-template-columns:130px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+  .brief .date{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding-top:5px}
+  .brief h3{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:800;line-height:1.2;margin-bottom:8px}
+  .brief p{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.6;color:#333;max-width:720px}
+  .brief .keydates{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .brief .keydates div{border:1px solid var(--line);background:#fff;padding:10px 14px;font-size:13px}
+  .brief .keydates b{display:block;font-size:15px}
+  .brief .readmore{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .brief .readmore:hover{text-decoration:underline}
+
+  footer{margin-top:64px;border-top:3px double var(--ink);padding:26px 0 40px;text-align:center}
+  footer .brand{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:900}
+  footer p{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.6}
+
+  @media (max-width:760px){
+    .lead,.cols{grid-template-columns:1fr;gap:28px}
+    .brief{grid-template-columns:1fr;gap:8px}
+    nav .wrap{gap:18px;font-size:12px}
+    .topbar .right{display:none}
+  }
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 6px}
+  .stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);padding:16px}
+  .stat b{font-family:'Playfair Display',serif;font-size:28px;display:block}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Thursday, 24 December 2026</span>
+    <span class="live">Updated Daily · 8 PM IST</span>
+    <span class="right">Kanpur, India</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <h1>The Daily Update</h1>
+    <p>Tech &amp; AI Podcast &nbsp;·&nbsp; Creator Channels &nbsp;·&nbsp; School &amp; CBSE News</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#podcast">Podcast</a>
+    <a href="#channels">Creator Channels</a>
+    <a href="#school">School &amp; CBSE</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- PODCAST -->
+  <section id="podcast">
+    <div class="lead">
+      <article>
+        <div class="kicker">Today's Podcast</div>
+        <h2>Roz raat 8 baje, din bhar ki tech duniya — sirf 12 minute mein</h2>
+        <p class="standfirst">AI ke naye tools, phones aur gadgets, space aur science ki khoj, aur creator ke kaam ki cheez — sab kuch simple Hinglish mein, example ke saath samjhaya jayega. Crypto aur stock market bilkul nahi.</p>
+        <div class="meta">Pehla episode · 26 December 2026 · Raat 8 baje tak</div>
+      </article>
+      <aside class="player">
+        <div class="label">Now Playing</div>
+        <div class="ep">Episode 1 — Coming Soon</div>
+        <div class="when">26 December 2026, raat 8 baje tak yahin sun sakte ho.</div>
+        <div class="bar"></div>
+        <div class="times"><span>0:00</span><span>~12:00</span></div>
+        <p class="note">Uske baad roz raat 8 baje naya episode yahin aayega. Purane episodes bhi yahin rahenge, kabhi bhi sun sakte ho.</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b>12 min</b><span>Roz ka podcast</span></div>
+    <div class="stat"><b>8 PM</b><span>Roz update time</span></div>
+    <div class="stat"><b>12</b><span>Aaj ke naye channels</span></div>
+    <div class="stat"><b>Class 10</b><span>School + CBSE focus</span></div>
+  </div>
+
+  <!-- CHANNELS -->
+  <section id="channels">
+    <div class="section-head">
+      <h2>New Faceless Channels</h2>
+      <span>24 Dec 2026</span>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h3>Indian</h3>
+        <a class="channel" href="https://www.youtube.com/@its_unknown_itihaas" target="_blank" rel="noopener"><span class="name">Unknown Itihaas</span><span class="cat">Hindi History</span></a>
+        <a class="channel" href="https://www.youtube.com/@himanshuuncovers" target="_blank" rel="noopener"><span class="name">Himanshu Uncovers</span><span class="cat">True Crime · Mystery</span></a>
+        <a class="channel" href="https://www.youtube.com/@kwytruetale" target="_blank" rel="noopener"><span class="name">kwy true tale</span><span class="cat">True Stories</span></a>
+        <a class="channel" href="https://www.youtube.com/@storyplugstudio" target="_blank" rel="noopener"><span class="name">Story Plug Studio</span><span class="cat">Documentary · Mystery</span></a>
+        <a class="channel" href="https://www.youtube.com/@beyondnormalfacts" target="_blank" rel="noopener"><span class="name">Beyond Normal Facts</span><span class="cat">Science · History</span></a>
+        <a class="channel" href="https://www.youtube.com/@docuinsights" target="_blank" rel="noopener"><span class="name">DocuInsights</span><span class="cat">Hindi Documentary</span></a>
+      </div>
+      <div class="col">
+        <h3>International</h3>
+        <a class="channel" href="https://www.youtube.com/@deeppasttt" target="_blank" rel="noopener"><span class="name">Deep Past</span><span class="cat">Ancient History</span></a>
+        <a class="channel" href="https://www.youtube.com/channel/UC7E8dPuW76-J1q22r3TI7vg" target="_blank" rel="noopener"><span class="name">Best Nameless Gunman Stories</span><span class="cat">History Stories</span></a>
+        <a class="channel" href="https://www.youtube.com/channel/UC3OkpQZo-9Ygwc-AS0_2d4w" target="_blank" rel="noopener"><span class="name">Top Stories Point</span><span class="cat">True-Life Stories</span></a>
+        <a class="channel" href="https://www.youtube.com/channel/UCHWeaaogNC7BmOBkjKjjmOA" target="_blank" rel="noopener"><span class="name">Clear Stand</span><span class="cat">Politics Explainers</span></a>
+        <a class="channel" href="https://www.youtube.com/channel/UCU7nDhOiK40eiGI2P1DKLCg" target="_blank" rel="noopener"><span class="name">Sash Mindset</span><span class="cat">Self-Improvement</span></a>
+        <a class="channel" href="https://www.youtube.com/channel/UCRvfLtmwfAU3GEOLXF3fHpg" target="_blank" rel="noopener"><span class="name">Faded Singapore</span><span class="cat">City Documentary</span></a>
+      </div>
+    </div>
+    <p class="section-note">Roz nayi list aayegi — Indian aur foreign dono. Jo channel ek baar aa gaya, wo dobara repeat nahi hoga. AI-generated video wale channels is list mein nahi aate.</p>
+  </section>
+
+  <!-- SCHOOL & CBSE -->
+  <section id="school">
+    <div class="section-head">
+      <h2>School &amp; CBSE</h2>
+      <span>Class 10 · General</span>
+    </div>
+
+    <article class="brief">
+      <div class="date">24 Dec 2026</div>
+      <div>
+        <h3>CBSE attendance deadline: 1 January ko calculation, 7 January last date</h3>
+        <p>Class 10 board exam ke liye kam se kam 75% attendance zaroori hai. CBSE ke December 2026 circular ke hisaab se attendance 1 January 2027 ko calculate hogi. Agar kisi ki attendance kam hai, to school ko shortage case 7 January 2027 tak CBSE Regional Office bhejna hai — uske baad koi case accept nahi hoga.</p>
+        <div class="keydates">
+          <div><b>1 Jan 2027</b>Attendance calculation</div>
+          <div><b>7 Jan 2027</b>Shortage case ki last date</div>
+          <div><b>75%</b>Minimum attendance</div>
+        </div>
+        <a class="readmore" href="https://www.deccanherald.com/education/cbse-75-attendance-mandatory-for-class-10-12-board-exams-relaxation-possible-in-genuine-cases-4250291" target="_blank" rel="noopener">Poori khabar padho →</a>
+      </div>
+    </article>
+
+    <article class="brief">
+      <div class="date">School</div>
+      <div>
+        <h3>School website par nazar hai</h3>
+        <p>Dr. Virendra Swarup Education Centre, N-Block (vsecnblock.com) par jab bhi Class 10 ke liye ya sab students ke liye koi naya update aayega — datesheet, syllabus, notice ya chhutti — wo yahin sabse upar dikhega. Dusri classes ke updates yahan nahi aayenge.</p>
+        <a class="readmore" href="https://vsecnblock.com/syllabus.html" target="_blank" rel="noopener">School ki syllabus page →</a>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">The Daily Update</div>
+    <p>Roz raat 8 baje update hota hai · Podcast, naye creator channels, aur school/CBSE ki khabar<br>Last updated: 24 December 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
