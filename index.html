@@ -126,7 +126,16 @@
 
   <!-- HEADLINES -->
   <section id="headlines">
-    <div class="section-head"><h2>Aaj Ki Badi Headlines</h2><span>24 Dec 2026</span></div>
+    <div class="section-head"><h2>Aaj Ki Badi Headlines</h2><span>24 December 2026</span></div>
+    <p id="updated-label" data-updated="2026-12-24T20:45:00+05:30" style="font-family:Arial,sans-serif;font-size:13px;color:var(--muted,#666);margin:4px 0 16px">Updated just now · Will be updated again after the limit reset on 26 December, then every 3 hours</p>
+    <script>
+    (function(){var el=document.getElementById('updated-label');var t=new Date(el.dataset.updated).getTime();
+    function ago(){var m=Math.max(0,Math.round((Date.now()-t)/60000));var txt;
+    if(m<1)txt='Updated just now';else if(m<60)txt='Updated '+m+' minute'+(m>1?'s':'')+' ago';
+    else{var h=Math.round(m/60);txt='Updated '+h+' hour'+(h>1?'s':'')+' ago';}
+    el.textContent=txt+' · Will be updated again after the limit reset on 26 December, then every 3 hours';}
+    ago();setInterval(ago,60000);})();
+    </script>
     <article class="brief"><div class="date">AI · World</div><div>
       <h3>Sam Altman ne kaha: bade AI par America mein sarkari nazar honi chahiye</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;max-width:720px"><img src="https://www.elsiglofuturo.es/media/shared/articles/5a/ce/5c/Sam-Altman-returns-to-OpenAI-board--549151.jpg" alt="" loading="lazy" style="width:100%;height:220px;object-fit:cover;border:1px solid var(--line)"><img src="https://www.timesofai.com/wp-content/uploads/2026/02/Sam-Altman-OpenAI.webp" alt="" loading="lazy" style="width:100%;height:220px;object-fit:cover;border:1px solid var(--line)"></div>
