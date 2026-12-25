@@ -525,7 +525,7 @@
 body.dark{--ink:#ece7dc;--muted:#b8b2a4;--faint:#8f897c;--line:#3a382f;--paper:#141310;--soft:#201e19;--navy:#0b0f18}
 body.dark .masthead{background:linear-gradient(180deg,#1c1a16,transparent)}
 body{font-size:var(--tdu-font,16px)}
-.tdu-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:6px;background:var(--navy);padding:8px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.tdu-bar{position:fixed;top:auto;left:50%;transform:translateX(-50%);bottom:14px;width:max-content;max-width:94vw;height:auto;z-index:60;display:flex;gap:6px;background:var(--navy);padding:8px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .tdu-bar button{background:transparent;border:0;color:#fff;font-size:19px;width:42px;height:42px;border-radius:50%;cursor:pointer}
 .tdu-bar button:hover,.tdu-bar button:focus-visible{background:rgba(255,255,255,.18);outline:2px solid #fff}
 .tdu-drawer{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);background:var(--paper);color:var(--ink);z-index:70;transform:translateX(-105%);transition:transform .25s;padding:22px;overflow:auto;box-shadow:4px 0 30px rgba(0,0,0,.3)}
@@ -580,14 +580,14 @@ body{font-size:var(--tdu-font,16px)}
   <button class="link" id="tdu-briefing">🎧 Aaj ki Audio Briefing (top 5)</button>
   <p class="tdu-note">Privacy: tumhari pasand, saved news aur history sirf isi browser mein save hoti hai. Koi account nahi, koi server tracking nahi. Dashboard se apna data download ya delete kar sakte ho.</p>
 </aside>
-<nav class="tdu-bar" aria-label="Quick tools">
+<div class="tdu-bar" aria-label="Quick tools">
   <button id="tdu-menu" title="Menu" aria-label="Menu">☰</button>
   <button id="tdu-search-btn" title="Search news" aria-label="Search news">🔍</button>
   <button id="tdu-dark" title="Dark / light mode" aria-label="Dark or light mode">🌙</button>
   <button id="tdu-font" title="Text bada/chhota" aria-label="Text size">A+</button>
   <button id="tdu-saved-btn" title="Saved news" aria-label="Saved news">🔖</button>
   <button id="tdu-top" title="Upar jao" aria-label="Back to top">↑</button>
-</nav>
+</div>
 <div class="tdu-modal" id="tdu-onboard" role="dialog" aria-modal="true" aria-labelledby="tdu-ob-title">
   <div class="tdu-card">
     <h2 id="tdu-ob-title">Welcome to The Daily Update</h2>
