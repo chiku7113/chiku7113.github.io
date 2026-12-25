@@ -593,8 +593,8 @@ body{font-size:var(--tdu-font,16px)}
     <h2 id="tdu-ob-title">Welcome to The Daily Update</h2>
     <p class="tdu-note">30 second mein apni pasand set karo, taaki news tumhare kaam ki pehle dikhe. Sab optional hai, aur data sirf tumhare browser mein rahega.</p>
     <label for="tdu-name">Tumhara naam (optional)</label><input id="tdu-name" autocomplete="name" placeholder="Naam">
-    <label for="tdu-city">City / District</label><input id="tdu-city" placeholder="Jaise: Kanpur">
-    <label for="tdu-state">State</label><input id="tdu-state" placeholder="Jaise: Uttar Pradesh">
+    <label for="tdu-state">State select karo</label><select id="tdu-state"></select>
+    <label for="tdu-city">District / City select karo</label><select id="tdu-city"></select>
     <button class="tdu-btn ghost" id="tdu-geo" type="button">📍 Meri location use karo</button>
     <label>Tumhe kis type ki news chahiye?</label>
     <div class="tdu-chips" id="tdu-interests"></div>
@@ -670,11 +670,56 @@ $('tdu-menu').onclick=function(){drawer(true)};$('tdu-scrim').onclick=function()
 /* onboarding / preferences */
 var cats=[];items.forEach(function(it){if(cats.indexOf(it.dataset.cat)<0)cats.push(it.dataset.cat)});
 var prefs=store.get('prefs',null);
+/* State -> District dropdown data (major districts; UP full list) */
+var TDU_PLACES={
+"Uttar Pradesh":["Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Badaun","Bagpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah","Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar (Noida)","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi","Kushinagar","Lakhimpur Kheri","Lalitpur","Lucknow","Maharajganj","Mahoba","Mainpuri","Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh","Prayagraj","Raebareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur","Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"],
+"Delhi":["Central Delhi","East Delhi","New Delhi","North Delhi","North East Delhi","North West Delhi","Shahdara","South Delhi","South East Delhi","South West Delhi","West Delhi"],
+"Bihar":["Patna","Gaya","Muzaffarpur","Bhagalpur","Darbhanga","Purnia","Arrah (Bhojpur)","Begusarai","Katihar","Munger","Chhapra (Saran)","Hajipur (Vaishali)","Sasaram (Rohtas)","Motihari (East Champaran)","Bettiah (West Champaran)","Sitamarhi","Madhubani","Saharsa","Samastipur","Nalanda"],
+"Madhya Pradesh":["Indore","Bhopal","Jabalpur","Gwalior","Ujjain","Sagar","Dewas","Satna","Ratlam","Rewa","Murwara (Katni)","Singrauli","Burhanpur","Khandwa","Morena","Bhind","Chhindwara","Vidisha","Shivpuri","Sehore"],
+"Rajasthan":["Jaipur","Jodhpur","Kota","Bikaner","Ajmer","Udaipur","Bhilwara","Alwar","Bharatpur","Sikar","Pali","Sri Ganganagar","Hanumangarh","Nagaur","Tonk","Jhunjhunu","Churu","Barmer","Jaisalmer","Sawai Madhopur"],
+"Maharashtra":["Mumbai City","Mumbai Suburban","Pune","Nagpur","Thane","Nashik","Chhatrapati Sambhajinagar (Aurangabad)","Solapur","Amravati","Kolhapur","Nanded","Sangli","Akola","Latur","Dhule","Ahmednagar","Chandrapur","Parbhani","Jalgaon","Satara"],
+"West Bengal":["Kolkata","Howrah","North 24 Parganas","South 24 Parganas","Hooghly","Nadia","Murshidabad","Bardhaman (Purba)","Paschim Bardhaman","Darjeeling","Jalpaiguri","Siliguri","Malda","Birbhum","Bankura","Purulia","Midnapore (Paschim)","Purba Medinipur","Cooch Behar","Uttar Dinajpur"],
+"Tamil Nadu":["Chennai","Coimbatore","Madurai","Tiruchirappalli","Salem","Tirunelveli","Tiruppur","Vellore","Erode","Thoothukudi","Dindigul","Thanjavur","Ranipet","Sivaganga","Virudhunagar","Kanchipuram","Chengalpattu","Cuddalore","Kanyakumari","Namakkal"],
+"Karnataka":["Bengaluru Urban","Bengaluru Rural","Mysuru","Hubballi-Dharwad","Mangaluru (Dakshina Kannada)","Belagavi","Kalaburagi","Ballari","Vijayapura","Shivamogga","Tumakuru","Raichur","Bidar","Hassan","Udupi","Chitradurga","Kolar","Mandya","Davanagere","Bagalkot"],
+"Gujarat":["Ahmedabad","Surat","Vadodara","Rajkot","Bhavnagar","Jamnagar","Junagadh","Gandhinagar","Anand","Bharuch","Mehsana","Kutch","Patan","Sabarkantha","Banaskantha","Navsari","Valsad","Surendranagar","Morbi","Amreli"],
+"Andhra Pradesh":["Visakhapatnam","Vijayawada (NTR)","Guntur","Nellore","Kurnool","Rajahmundry (East Godavari)","Kadapa","Tirupati","Anantapur","Chittoor","Eluru","Ongole (Prakasam)","Srikakulam","Vizianagaram","Krishna"],
+"Telangana":["Hyderabad","Rangareddy","Medchal-Malkajgiri","Warangal","Karimnagar","Khammam","Nizamabad","Mahbubnagar","Nalgonda","Adilabad","Sangareddy","Siddipet","Jagtial","Mancherial","Peddapalli"],
+"Kerala":["Thiruvananthapuram","Kochi (Ernakulam)","Kozhikode","Thrissur","Kollam","Palakkad","Alappuzha","Kottayam","Kannur","Malappuram","Kasaragod","Pathanamthitta","Idukki","Wayanad"],
+"Punjab":["Ludhiana","Amritsar","Jalandhar","Patiala","Bathinda","Mohali (SAS Nagar)","Hoshiarpur","Gurdaspur","Firozpur","Moga","Sangrur","Barnala","Fatehgarh Sahib","Kapurthala","Rupnagar","Mansa","Faridkot","Pathankot"],
+"Haryana":["Gurugram","Faridabad","Panipat","Ambala","Yamunanagar","Rohtak","Hisar","Karnal","Sonipat","Panchkula","Bhiwani","Sirsa","Jind","Kurukshetra","Kaithal","Rewari","Palwal","Nuh","Mahendragarh","Jhajjar"],
+"Jharkhand":["Ranchi","Jamshedpur (East Singhbhum)","Dhanbad","Bokaro","Hazaribagh","Deoghar","Giridih","Ramgarh","Dumka","Palamu","Godda","Chatra","Koderma","Gumla","Lohardaga"],
+"Odisha":["Bhubaneswar (Khordha)","Cuttack","Rourkela (Sundargarh)","Berhampur (Ganjam)","Sambalpur","Puri","Balasore","Bhadrak","Baripada (Mayurbhanj)","Jeypore (Koraput)","Angul","Dhenkanal","Kendrapara","Jajpur","Rayagada"],
+"Assam":["Guwahati (Kamrup Metro)","Dibrugarh","Silchar (Cachar)","Jorhat","Nagaon","Tinsukia","Tezpur (Sonitpur)","Bongaigaon","Goalpara","Barpeta","Dhubri","Karimganj","Hailakandi","Sivasagar","Lakhimpur"],
+"Chhattisgarh":["Raipur","Bhilai (Durg)","Bilaspur","Korba","Rajnandgaon","Raigarh","Jagdalpur (Bastar)","Ambikapur (Surguja)","Dhamtari","Mahasamund","Kanker","Kawardha (Kabirdham)"],
+"Uttarakhand":["Dehradun","Haridwar","Haldwani (Nainital)","Roorkee","Rudrapur (Udham Singh Nagar)","Kashipur","Rishikesh","Pithoragarh","Almora","Pauri Garhwal","Tehri Garhwal","Chamoli","Uttarkashi","Bageshwar","Champawat"],
+"Himachal Pradesh":["Shimla","Mandi","Dharamshala (Kangra)","Solan","Kullu","Hamirpur","Una","Bilaspur","Chamba","Sirmaur","Kinnaur","Lahaul-Spiti"],
+"Jammu and Kashmir":["Srinagar","Jammu","Anantnag","Baramulla","Budgam","Pulwama","Kupwara","Kathua","Udhampur","Rajouri","Poonch","Doda","Kishtwar","Bandipora","Ganderbal","Shopian","Kulgam","Samba","Reasi","Ramban"],
+"Goa":["North Goa (Panaji)","South Goa (Margao)"],
+"Arunachal Pradesh":["Itanagar (Papum Pare)","Tawang","West Kameng","East Siang","Lower Subansiri","Changlang","Lohit"],
+"Manipur":["Imphal West","Imphal East","Thoubal","Bishnupur","Churachandpur","Senapati","Ukhrul"],
+"Meghalaya":["East Khasi Hills (Shillong)","West Garo Hills (Tura)","Ri-Bhoi","West Khasi Hills","Jaintia Hills"],
+"Mizoram":["Aizawl","Lunglei","Champhai","Serchhip","Kolasib"],
+"Nagaland":["Kohima","Dimapur","Mokokchung","Tuensang","Wokha","Zunheboto"],
+"Tripura":["West Tripura (Agartala)","South Tripura","North Tripura","Dhalai","Gomati","Khowai","Sepahijala","Unakoti"],
+"Sikkim":["Gangtok (East Sikkim)","Namchi (South Sikkim)","Gyalshing (West Sikkim)","Mangan (North Sikkim)"],
+"Andaman and Nicobar Islands":["South Andaman (Port Blair)","North and Middle Andaman","Nicobar"],
+"Chandigarh":["Chandigarh"],
+"Dadra and Nagar Haveli and Daman and Diu":["Dadra and Nagar Haveli (Silvassa)","Daman","Diu"],
+"Ladakh":["Leh","Kargil"],
+"Lakshadweep":["Kavaratti","Agatti","Minicoy"],
+"Puducherry":["Puducherry","Karaikal","Mahe","Yanam"]
+};
+function fillStates(sel){var st=$('tdu-state');st.innerHTML='<option value="">State chuno</option>'+
+ Object.keys(TDU_PLACES).map(function(s){return '<option'+(s===sel?' selected':'')+'>'+s+'</option>'}).join('')}
+function fillDistricts(state,sel){var d=$('tdu-city');var list=TDU_PLACES[state]||[];
+ d.innerHTML='<option value="">Pehle state chuno</option>'+list.map(function(x){
+ return '<option'+(x===sel?' selected':'')+'>'+x+'</option>'}).join('')}
+$('tdu-state').onchange=function(){fillDistricts(this.value,'')};
 function renderChips(){var box=$('tdu-interests');box.innerHTML='';cats.forEach(function(c){
  var b=document.createElement('button');b.type='button';b.className='tdu-chip'+((prefs&&prefs.interests.indexOf(c)>-1)?' on':'');b.textContent=c;
  b.onclick=function(){b.classList.toggle('on')};box.appendChild(b)})}
 function openPrefs(){$('tdu-onboard').classList.add('open');renderChips();
- if(prefs){$('tdu-name').value=prefs.name||'';$('tdu-city').value=prefs.city||'';$('tdu-state').value=prefs.state||'';$('tdu-lang').value=prefs.lang||'hinglish'}}
+ fillStates(prefs?prefs.state:'');fillDistricts(prefs?prefs.state:'',prefs?prefs.city:'');if(prefs){$('tdu-name').value=prefs.name||'';$('tdu-lang').value=prefs.lang||'hinglish'}}
 function greet(){var p=$('tdu-profile');if(prefs&&(prefs.name||prefs.city)){
  p.textContent='Namaste'+(prefs.name?', '+prefs.name:'')+(prefs.city?' · 📍 '+prefs.city+(prefs.state?', '+prefs.state:''):'')+' · Pasand: '+(prefs.interests.join(', ')||'sab news')}}
 $('tdu-ob-save').onclick=function(){var sel=[].slice.call(document.querySelectorAll('#tdu-interests .on')).map(function(b){return b.textContent});
@@ -682,9 +727,8 @@ $('tdu-ob-save').onclick=function(){var sel=[].slice.call(document.querySelector
  store.set('prefs',prefs);$('tdu-onboard').classList.remove('open');greet();alert('Save ho gaya. Menu mein ⭐ For You dabao, tumhari pasand ki news pehle dikhengi.')};
 $('tdu-ob-skip').onclick=function(){store.set('prefs',{name:'',city:'',state:'',lang:'hinglish',interests:[]});prefs=store.get('prefs');$('tdu-onboard').classList.remove('open')};
 $('tdu-prefs-open').onclick=function(){drawer(false);openPrefs()};
-$('tdu-geo').onclick=function(){if(!navigator.geolocation){alert('Is browser mein location nahi mil sakti. City haath se likh do.');return}
- navigator.geolocation.getCurrentPosition(function(pos){$('tdu-city').value='Lat '+pos.coords.latitude.toFixed(2)+', Lon '+pos.coords.longitude.toFixed(2);
- alert('Location mil gayi. City ka naam haath se likh do to local news filter sahi chalega.')},function(){alert('Location permission nahi mili. City haath se likh do.')})};
+$('tdu-geo').onclick=function(){if(!navigator.geolocation){alert('Is browser mein location nahi mil sakti. State aur District select kar lo.');return}
+ navigator.geolocation.getCurrentPosition(function(pos){alert('Location mil gayi. Ab upar State aur District select kar lo.')},function(){alert('Location permission nahi mili. State aur District select kar lo.')})};
 if(!prefs)setTimeout(openPrefs,800);greet();
 /* For You + local filter using existing search box */
 function searchFor(q){var s=$('news-search');if(s){s.value=q;s.dispatchEvent(new Event('input',{bubbles:true}));$('headlines').scrollIntoView({behavior:'smooth'})}}
