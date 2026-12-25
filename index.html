@@ -1029,6 +1029,124 @@ if(!prefs)setTimeout(openPrefs,800);
 })();
 </script>
 
+<!-- TDU v4 redesign: minimal homepage, clean professional UI, views, robust share copy -->
+<style>
+body{background:var(--paper)}
+.wrap{max-width:1080px;padding:0 18px}
+.topbar{font-size:11.5px}
+.masthead{padding:26px 0 16px;border-bottom:1px solid var(--line)}
+.masthead h1{font-size:clamp(36px,6vw,54px);letter-spacing:-.02em}
+.masthead p{font-size:11px;letter-spacing:.28em;margin-top:8px}
+nav{border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+nav .wrap{gap:26px;padding-top:11px;padding-bottom:11px;font-size:12.5px}
+main{padding-top:22px}
+.stats{display:none}
+.section-head{border-bottom:1px solid var(--line);margin:8px 0 18px;padding-bottom:12px}
+.section-head h2{font-size:clamp(24px,4vw,32px)}
+#updated-label{margin:0 0 14px;font-size:12.5px}
+/* minimal feed: chips on top, clean cards */
+.feed-layout{display:block}
+.filters{position:sticky;top:45px;z-index:9;max-height:none;overflow:visible;border:0;background:var(--paper);padding:10px 0 12px;border-radius:0}
+.filters-title{display:none}
+#news-search{max-width:420px;border-radius:999px;padding:10px 16px;margin-bottom:10px;background:var(--soft)}
+.fbtns{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fbtns::-webkit-scrollbar{display:none}
+.fbtn{white-space:nowrap;flex:0 0 auto;border-radius:999px;padding:8px 14px;background:transparent}
+.fbtn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fbtn.active span{color:var(--paper);opacity:.75}
+.filters-note{display:none}
+.news-item{display:block;background:transparent;border:0;border-bottom:1px solid var(--line);padding:22px 2px;content-visibility:auto;contain-intrinsic-size:auto 340px}
+.news-item .meta{flex-direction:row;align-items:center;gap:10px;padding:0;margin-bottom:8px}
+.news-item .tag{border-radius:4px;background:transparent;color:var(--accent);padding:0;font-size:11px}
+.news-item h3{font-size:clamp(20px,3.4vw,26px);line-height:1.25;margin-bottom:8px;cursor:pointer}
+.news-item p{display:none;font-size:16px;line-height:1.65;color:var(--muted)}
+.news-item p.summary{display:block;background:transparent;border:0;padding:0;color:var(--muted)}
+.news-item p.summary b{font-weight:500}
+.news-item.expanded p{display:block;color:inherit}
+.news-item.expanded p.summary{background:var(--soft);border-left:3px solid var(--accent);padding:12px 14px}
+.photos{max-width:100%;margin:12px 0 4px}
+.photos img{height:190px;border:0;border-radius:12px}
+@media(max-width:640px){.photos{grid-template-columns:1fr}.photos img{height:200px}.photos img:nth-child(2){display:none}
+ .news-item.expanded .photos img:nth-child(2){display:block}}
+.tdu-readmore{margin-top:10px;background:none;border:0;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:4px 0}
+.tdu-actions{border-top:0;padding-top:8px;margin-top:8px}
+.tdu-actions button{width:38px;height:38px;background:transparent;border-color:transparent;color:var(--muted)}
+.tdu-actions button:hover{border-color:var(--line);color:var(--accent)}
+.tdu-actions button.on{background:var(--accent);color:#fff}
+#show-more{border-radius:999px;background:var(--ink);color:var(--paper);padding:13px 30px}
+.channel{border-radius:12px;background:transparent}
+.tdu-box{background:transparent}
+body.dark .tdu-box,body.dark .channel{background:transparent}
+footer{margin-top:44px}
+/* views: homepage shows only headlines; other sections open as their own view */
+section[id]{scroll-margin-top:70px}
+body[data-view="home"] #podcast,body[data-view="home"] #channels,body[data-view="home"] #school,
+body[data-view="home"] section[id^="tdu-"]{display:none}
+body:not([data-view="home"]) #headlines{display:none}
+body[data-view="podcast"] section:not(#podcast),body[data-view="channels"] section:not(#channels),
+body[data-view="school"] section:not(#school){display:none}
+body[data-view^="tdu-"] section{display:none}
+body[data-view="tdu-saved-sec"] #tdu-saved-sec,body[data-view="tdu-history-sec"] #tdu-history-sec,
+body[data-view="tdu-tracker-sec"] #tdu-tracker-sec,body[data-view="tdu-poll-sec"] #tdu-poll-sec,
+body[data-view="tdu-report-sec"] #tdu-report-sec,body[data-view="tdu-issues-sec"] #tdu-issues-sec,
+body[data-view="tdu-info-sec"] #tdu-info-sec,body[data-view="tdu-sources-sec"] #tdu-sources-sec,
+body[data-view="tdu-dashboard-sec"] #tdu-dashboard-sec,body[data-view="tdu-feedback-sec"] #tdu-feedback-sec{display:block}
+</style>
+<script>
+(function(){
+"use strict";
+document.body.dataset.view='home';
+function lang(){try{return JSON.parse(localStorage.getItem('tdu_lang')||'"en"')}catch(e){return 'en'}}
+function showView(id){document.body.dataset.view=id;window.scrollTo({top:0,behavior:'smooth'})}
+window.tduShowView=showView;
+/* nav + drawer links switch views instead of scrolling a long page */
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a[href^="#"]');if(!a)return;
+ var id=a.getAttribute('href').slice(1);
+ if(id==='headlines'){e.preventDefault();showView('home')}
+ else if(['podcast','channels','school'].indexOf(id)>-1||id.indexOf('tdu-')===0){
+  e.preventDefault();showView(id)}
+},true);
+/* masthead click = home */
+var h1=document.querySelector('.masthead h1');
+if(h1){h1.style.cursor='pointer';h1.addEventListener('click',function(){showView('home')})}
+/* expandable stories: homepage stays minimal */
+function readLabel(open){return lang()==='hi'?(open?'कम दिखाएँ':'पूरी खबर पढ़ें'):(open?'Show less':'Read full story')}
+document.querySelectorAll('.news-item').forEach(function(it){
+ var btn=document.createElement('button');btn.className='tdu-readmore';btn.type='button';
+ btn.textContent=readLabel(false);
+ var actions=it.querySelector('.tdu-actions');
+ if(actions)it.insertBefore(btn,actions);else it.appendChild(btn);
+ function toggle(){var open=it.classList.toggle('expanded');btn.textContent=readLabel(open)}
+ btn.addEventListener('click',toggle);
+ var h=it.querySelector('h3');if(h)h.addEventListener('click',toggle);
+});
+/* keep read-more labels in sync with language switch */
+['tdu-lang-en','tdu-lang-hi','tdu-ob-en','tdu-ob-hi'].forEach(function(id){
+ var el=document.getElementById(id);if(el)el.addEventListener('click',function(){
+  setTimeout(function(){document.querySelectorAll('.news-item').forEach(function(it){
+   var b=it.querySelector('.tdu-readmore');if(b)b.textContent=readLabel(it.classList.contains('expanded'))})},50)})});
+/* robust share: copy link only, with manual fallback */
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-a="share"]');if(!b)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var it=b.closest('.news-item');var url=location.href.split('#')[0]+'#'+(it?it.id:'');
+ var toast=document.getElementById('tdu-toast');
+ function show(msg){if(toast){toast.textContent=msg;toast.classList.add('show');
+  setTimeout(function(){toast.classList.remove('show')},2600)}}
+ function copied(){show(lang()==='hi'?'लिंक कॉपी हो गया':'Link copied')}
+ function manual(){window.prompt(lang()==='hi'?'लिंक कॉपी करें:':'Copy this link:',url)}
+ function fallback(){var ta=document.createElement('textarea');ta.value=url;
+  ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+  ta.focus();ta.select();ta.setSelectionRange(0,url.length);
+  var ok=false;try{ok=document.execCommand('copy')}catch(err){}
+  ta.remove();if(ok)copied();else manual()}
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(url).then(copied).catch(fallback);
+ }else fallback();
+},true);
+})();
+</script>
 </main>
 
 <footer>
