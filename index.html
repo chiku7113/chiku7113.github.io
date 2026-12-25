@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Daily Update — Tech, AI, Creator Channels & School News</title>
-<meta name="description" content="Daily Tech & AI podcast, new faceless creator channels, and school & CBSE updates. Updated every day at 8 PM IST.">
+<meta name="description" content="The Daily Update — India aur duniya ki detailed news easy Hindi mein, 26 categories, har 3 ghante refresh, roz raat 8 baje podcast aur faceless channels list.">
+<meta property="og:title" content="The Daily Update">
+<meta property="og:description" content="Detailed news easy Hindi mein — Technology, AI, Education, Science, Business aur 21 aur categories.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chiku7113.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"The Daily Update","url":"https://chiku7113.github.io/"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -514,6 +519,269 @@
       </div>
     </article>
   </section>
+
+<!-- TDU v2 enhancement: static (GitHub Pages) features. Backend-only features are labelled honestly in the UI. -->
+<style>
+body.dark{--ink:#ece7dc;--muted:#b8b2a4;--faint:#8f897c;--line:#3a382f;--paper:#141310;--soft:#201e19;--navy:#0b0f18}
+body.dark .masthead{background:linear-gradient(180deg,#1c1a16,transparent)}
+body{font-size:var(--tdu-font,16px)}
+.tdu-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;display:flex;gap:6px;background:var(--navy);padding:8px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.tdu-bar button{background:transparent;border:0;color:#fff;font-size:19px;width:42px;height:42px;border-radius:50%;cursor:pointer}
+.tdu-bar button:hover,.tdu-bar button:focus-visible{background:rgba(255,255,255,.18);outline:2px solid #fff}
+.tdu-drawer{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);background:var(--paper);color:var(--ink);z-index:70;transform:translateX(-105%);transition:transform .25s;padding:22px;overflow:auto;box-shadow:4px 0 30px rgba(0,0,0,.3)}
+.tdu-drawer.open{transform:none}
+.tdu-drawer h2{font-family:'Playfair Display',serif;margin-bottom:14px}
+.tdu-drawer a,.tdu-drawer button.link{display:block;width:100%;text-align:left;padding:11px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}
+.tdu-scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:65;display:none}.tdu-scrim.open{display:block}
+.tdu-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px}
+.tdu-modal.open{display:flex}
+.tdu-card{background:var(--paper);color:var(--ink);max-width:560px;width:100%;max-height:90vh;overflow:auto;border-radius:14px;padding:26px}
+.tdu-card h2{font-family:'Playfair Display',serif;font-size:30px;margin-bottom:8px}
+.tdu-card label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+.tdu-card input,.tdu-card select,.tdu-card textarea,.tdu-form input,.tdu-form select,.tdu-form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit}
+.tdu-chips{display:flex;flex-wrap:wrap;gap:7px}
+.tdu-chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13px}
+.tdu-chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tdu-btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;margin-top:16px}
+.tdu-btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.tdu-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.tdu-actions button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13px}
+.tdu-actions button.on{background:var(--accent);color:#fff}
+.tdu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tdu-box{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:18px}
+.tdu-box h3{margin-bottom:8px}.tdu-box p,.tdu-box li{color:var(--muted);font-size:14px;line-height:1.55}
+.tdu-box ul{padding-left:18px}.tdu-note{font-size:13px;color:var(--faint);margin-top:10px;line-height:1.5}
+.tdu-form label{display:block;font-weight:600;margin:13px 0 6px;font-size:14px}
+.tdu-list{list-style:none}.tdu-list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tdu-greet{max-width:1080px;margin:18px auto 0;padding:0 20px;color:var(--muted);font-size:14px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:#fff;color:#000;padding:8px;z-index:99}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:640px){.tdu-bar button{width:38px;height:38px;font-size:17px}body{padding-bottom:76px}}
+</style>
+<a class="skip" href="#headlines">Skip to headlines</a>
+<div class="tdu-scrim" id="tdu-scrim"></div>
+<aside class="tdu-drawer" id="tdu-drawer" aria-label="Menu">
+  <h2>The Daily Update</h2>
+  <div id="tdu-profile" class="tdu-note"></div>
+  <a href="#headlines">📰 Latest Headlines</a>
+  <button class="link" id="tdu-foryou">⭐ For You (meri pasand)</button>
+  <a href="#tdu-saved-sec">🔖 Saved News</a>
+  <a href="#tdu-history-sec">🕘 Reading History</a>
+  <a href="#tdu-tracker-sec">📌 Story Tracker</a>
+  <a href="#tdu-poll-sec">🗳️ Aaj ka Poll</a>
+  <a href="#tdu-report-sec">📣 Public Report bhejo</a>
+  <a href="#tdu-issues-sec">🧾 Meri Reports / Issue Tracker</a>
+  <a href="#tdu-info-sec">ℹ️ Information Hub</a>
+  <a href="#tdu-sources-sec">🔗 Sources &amp; Coverage</a>
+  <a href="#tdu-dashboard-sec">👤 My Dashboard</a>
+  <a href="#tdu-feedback-sec">💬 Feedback / Correction</a>
+  <button class="link" id="tdu-prefs-open">⚙️ My Preferences / Location</button>
+  <button class="link" id="tdu-notify">🔔 Notifications on karo</button>
+  <button class="link" id="tdu-briefing">🎧 Aaj ki Audio Briefing (top 5)</button>
+  <p class="tdu-note">Privacy: tumhari pasand, saved news aur history sirf isi browser mein save hoti hai. Koi account nahi, koi server tracking nahi. Dashboard se apna data download ya delete kar sakte ho.</p>
+</aside>
+<nav class="tdu-bar" aria-label="Quick tools">
+  <button id="tdu-menu" title="Menu" aria-label="Menu">☰</button>
+  <button id="tdu-search-btn" title="Search news" aria-label="Search news">🔍</button>
+  <button id="tdu-dark" title="Dark / light mode" aria-label="Dark or light mode">🌙</button>
+  <button id="tdu-font" title="Text bada/chhota" aria-label="Text size">A+</button>
+  <button id="tdu-saved-btn" title="Saved news" aria-label="Saved news">🔖</button>
+  <button id="tdu-top" title="Upar jao" aria-label="Back to top">↑</button>
+</nav>
+<div class="tdu-modal" id="tdu-onboard" role="dialog" aria-modal="true" aria-labelledby="tdu-ob-title">
+  <div class="tdu-card">
+    <h2 id="tdu-ob-title">Welcome to The Daily Update</h2>
+    <p class="tdu-note">30 second mein apni pasand set karo, taaki news tumhare kaam ki pehle dikhe. Sab optional hai, aur data sirf tumhare browser mein rahega.</p>
+    <label for="tdu-name">Tumhara naam (optional)</label><input id="tdu-name" autocomplete="name" placeholder="Naam">
+    <label for="tdu-city">City / District</label><input id="tdu-city" placeholder="Jaise: Kanpur">
+    <label for="tdu-state">State</label><input id="tdu-state" placeholder="Jaise: Uttar Pradesh">
+    <button class="tdu-btn ghost" id="tdu-geo" type="button">📍 Meri location use karo</button>
+    <label>Tumhe kis type ki news chahiye?</label>
+    <div class="tdu-chips" id="tdu-interests"></div>
+    <label for="tdu-lang">Website language preference</label>
+    <select id="tdu-lang"><option value="hinglish">Easy Hindi + English mix</option><option value="english">English</option><option value="hindi">Hindi</option></select>
+    <div><button class="tdu-btn" id="tdu-ob-save">Save karo</button> <button class="tdu-btn ghost" id="tdu-ob-skip">Skip</button></div>
+  </div>
+</div>
+<section id="tdu-saved-sec"><div class="section-head"><h2>Saved News</h2><span>Isi device par</span></div><ul class="tdu-list" id="tdu-saved-list"></ul></section>
+<section id="tdu-history-sec"><div class="section-head"><h2>Reading History</h2><span>Isi device par</span></div><ul class="tdu-list" id="tdu-history-list"></ul></section>
+<section id="tdu-tracker-sec"><div class="section-head"><h2>Story Tracker</h2><span>Topic follow karo</span></div>
+  <div class="tdu-box"><p>Koi topic likho (jaise CBSE, ISRO, AI) — usse judi news yahan gin kar dikhayenge.</p>
+  <form class="tdu-form" id="tdu-track-form"><label for="tdu-track-q">Topic</label><input id="tdu-track-q" required placeholder="Topic likho"><button class="tdu-btn">Follow karo</button></form>
+  <ul class="tdu-list" id="tdu-track-list"></ul></div></section>
+<section id="tdu-poll-sec"><div class="section-head"><h2>Aaj ka Poll</h2><span>Community</span></div>
+  <div class="tdu-box"><h3>Website par sabse zyada kis type ki news chahiye?</h3><div id="tdu-poll"></div>
+  <p class="tdu-note">Note: abhi vote sirf tumhare browser mein save hota hai. Sabke votes ek saath ginne ke liye backend server chahiye, jo GitHub Pages par nahi hota.</p></div></section>
+<section id="tdu-report-sec"><div class="section-head"><h2>Public Report</h2><span>Apne area ki problem batao</span></div>
+  <div class="tdu-box"><p>Road, paani, bijli, school ya koi bhi public problem report karo. Form bharne par ek Report ID milegi aur report email se bhejne ka option khulega, taaki verification ho sake. Bina verify kiye koi report news ke roop mein publish nahi hogi.</p>
+  <form class="tdu-form" id="tdu-report-form">
+    <label>Problem ki category</label><select id="tdu-r-cat"><option>Road / Sadak</option><option>Paani</option><option>Bijli</option><option>School / Education</option><option>Hospital / Health</option><option>Safai</option><option>Safety</option><option>Other</option></select>
+    <label>Location (area, city, state)</label><input id="tdu-r-loc" required placeholder="Area, City, State">
+    <label>Problem kya hai? Detail mein likho</label><textarea id="tdu-r-desc" rows="4" required></textarea>
+    <label>Photo / video ka link (optional)</label><input id="tdu-r-evidence" placeholder="https://...">
+    <label>Tumhara naam / contact (optional, publish nahi hoga)</label><input id="tdu-r-contact">
+    <button class="tdu-btn">Report submit karo</button>
+  </form><div id="tdu-report-out" class="tdu-note" role="status"></div></div></section>
+<section id="tdu-issues-sec"><div class="section-head"><h2>Issue Tracker</h2><span>Meri reports</span></div><ul class="tdu-list" id="tdu-issues-list"></ul>
+  <p class="tdu-note">Status ka matlab: Received = report mil gayi · Verifying = jaanch ho rahi hai · Published = verify karke news bani · Rejected = saboot nahi mila. Government response bhi yahin update hoga jab milega.</p></section>
+<section id="tdu-info-sec"><div class="section-head"><h2>Information Hub</h2><span>Kaam ke links</span></div>
+  <div class="tdu-grid">
+    <div class="tdu-box"><h3>🚨 Emergency</h3><ul><li>Emergency number: <b>112</b></li><li>Ambulance: <b>108</b></li><li>Women helpline: <b>1091</b></li><li>Cyber fraud: <b>1930</b></li></ul></div>
+    <div class="tdu-box"><h3>🎓 Education</h3><ul><li><a href="https://www.cbse.gov.in" target="_blank" rel="noopener">CBSE official website</a></li><li><a href="https://vsecnblock.com" target="_blank" rel="noopener">School website (VSEC N-Block)</a></li></ul></div>
+    <div class="tdu-box"><h3>✅ Fake news se bacho</h3><p>Koi bhi khabar share karne se pehle: source dekho, date dekho, aur dusri badi news site par wahi khabar hai ya nahi, ye check karo. Sirf screenshot par bharosa mat karo.</p></div>
+    <div class="tdu-box"><h3>🏛️ Government</h3><ul><li><a href="https://www.india.gov.in" target="_blank" rel="noopener">India.gov.in — sarkari services</a></li><li><a href="https://pgportal.gov.in" target="_blank" rel="noopener">CPGRAMS — sarkari shikayat</a></li></ul></div>
+  </div></section>
+<section id="tdu-sources-sec"><div class="section-head"><h2>Sources &amp; Coverage</h2><span>Transparency</span></div>
+  <div class="tdu-grid"><div class="tdu-box"><h3>News kahan se aati hai?</h3><ul class="tdu-list" id="tdu-source-list"></ul></div>
+  <div class="tdu-box"><h3>Category coverage</h3><ul class="tdu-list" id="tdu-coverage-list"></ul></div></div>
+  <p class="tdu-note">Har news ke neeche uska asli source link diya hai. Galti mile to neeche Feedback se correction bhejo — sahi paya gaya to news update karke correction note lagaya jayega.</p></section>
+<section id="tdu-dashboard-sec"><div class="section-head"><h2>My Dashboard</h2><span>Isi device par</span></div>
+  <div class="tdu-box"><div id="tdu-dash"></div>
+  <button class="tdu-btn ghost" id="tdu-export">⬇️ Mera data download karo</button>
+  <button class="tdu-btn ghost" id="tdu-wipe">🗑️ Mera saara data delete karo</button>
+  <p class="tdu-note">Real account (dusre phone par bhi login, sabke comments/reactions) ke liye backend + database chahiye. GitHub Pages sirf static website deta hai, isliye abhi ye sab isi browser mein save hota hai.</p></div></section>
+<section id="tdu-feedback-sec"><div class="section-head"><h2>Feedback / Correction</h2><span>Batao, sudharenge</span></div>
+  <div class="tdu-box"><form class="tdu-form" id="tdu-feedback-form">
+    <label>Type</label><select id="tdu-f-type"><option>Website Feedback</option><option>News Correction</option><option>Account Problem</option><option>Audio Problem</option><option>Search Problem</option><option>Performance</option><option>Other</option></select>
+    <label>Tumhara message</label><textarea id="tdu-f-msg" rows="4" required></textarea>
+    <button class="tdu-btn">Email se bhejo</button></form></div></section>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var store={get:function(k,d){try{var v=localStorage.getItem('tdu_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set:function(k,v){try{localStorage.setItem('tdu_'+k,JSON.stringify(v))}catch(e){}}};
+var items=[].slice.call(document.querySelectorAll('.news-item'));
+items.forEach(function(it,i){it.id=it.id||('news-'+i);var img=it.querySelector('img');if(img){img.loading='lazy';if(!img.alt)img.alt='News photo'}});
+function title(it){var h=it.querySelector('h3');return h?h.textContent.trim():''}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+/* dark + font */
+if(store.get('dark',false))document.body.classList.add('dark');
+$('tdu-dark').onclick=function(){var d=document.body.classList.toggle('dark');store.set('dark',d)};
+var fs=store.get('font',16);document.documentElement.style.setProperty('--tdu-font',fs+'px');
+$('tdu-font').onclick=function(){fs=fs>=20?15:fs+1;document.documentElement.style.setProperty('--tdu-font',fs+'px');store.set('font',fs)};
+$('tdu-top').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+$('tdu-search-btn').onclick=function(){var s=$('news-search');if(s){s.scrollIntoView({behavior:'smooth'});setTimeout(function(){s.focus()},400)}};
+$('tdu-saved-btn').onclick=function(){$('tdu-saved-sec').scrollIntoView({behavior:'smooth'})};
+/* drawer */
+function drawer(open){$('tdu-drawer').classList.toggle('open',open);$('tdu-scrim').classList.toggle('open',open)}
+$('tdu-menu').onclick=function(){drawer(true)};$('tdu-scrim').onclick=function(){drawer(false)};
+[].forEach.call(document.querySelectorAll('#tdu-drawer a'),function(a){a.onclick=function(){drawer(false)}});
+/* onboarding / preferences */
+var cats=[];items.forEach(function(it){if(cats.indexOf(it.dataset.cat)<0)cats.push(it.dataset.cat)});
+var prefs=store.get('prefs',null);
+function renderChips(){var box=$('tdu-interests');box.innerHTML='';cats.forEach(function(c){
+ var b=document.createElement('button');b.type='button';b.className='tdu-chip'+((prefs&&prefs.interests.indexOf(c)>-1)?' on':'');b.textContent=c;
+ b.onclick=function(){b.classList.toggle('on')};box.appendChild(b)})}
+function openPrefs(){$('tdu-onboard').classList.add('open');renderChips();
+ if(prefs){$('tdu-name').value=prefs.name||'';$('tdu-city').value=prefs.city||'';$('tdu-state').value=prefs.state||'';$('tdu-lang').value=prefs.lang||'hinglish'}}
+function greet(){var p=$('tdu-profile');if(prefs&&(prefs.name||prefs.city)){
+ p.textContent='Namaste'+(prefs.name?', '+prefs.name:'')+(prefs.city?' · 📍 '+prefs.city+(prefs.state?', '+prefs.state:''):'')+' · Pasand: '+(prefs.interests.join(', ')||'sab news')}}
+$('tdu-ob-save').onclick=function(){var sel=[].slice.call(document.querySelectorAll('#tdu-interests .on')).map(function(b){return b.textContent});
+ prefs={name:$('tdu-name').value.trim(),city:$('tdu-city').value.trim(),state:$('tdu-state').value.trim(),lang:$('tdu-lang').value,interests:sel};
+ store.set('prefs',prefs);$('tdu-onboard').classList.remove('open');greet();alert('Save ho gaya. Menu mein ⭐ For You dabao, tumhari pasand ki news pehle dikhengi.')};
+$('tdu-ob-skip').onclick=function(){store.set('prefs',{name:'',city:'',state:'',lang:'hinglish',interests:[]});prefs=store.get('prefs');$('tdu-onboard').classList.remove('open')};
+$('tdu-prefs-open').onclick=function(){drawer(false);openPrefs()};
+$('tdu-geo').onclick=function(){if(!navigator.geolocation){alert('Is browser mein location nahi mil sakti. City haath se likh do.');return}
+ navigator.geolocation.getCurrentPosition(function(pos){$('tdu-city').value='Lat '+pos.coords.latitude.toFixed(2)+', Lon '+pos.coords.longitude.toFixed(2);
+ alert('Location mil gayi. City ka naam haath se likh do to local news filter sahi chalega.')},function(){alert('Location permission nahi mili. City haath se likh do.')})};
+if(!prefs)setTimeout(openPrefs,800);greet();
+/* For You + local filter using existing search box */
+function searchFor(q){var s=$('news-search');if(s){s.value=q;s.dispatchEvent(new Event('input',{bubbles:true}));$('headlines').scrollIntoView({behavior:'smooth'})}}
+$('tdu-foryou').onclick=function(){drawer(false);
+ if(prefs&&prefs.interests.length){var first=prefs.interests[0];
+  [].forEach.call(document.querySelectorAll('.fbtn'),function(b){if(b.dataset.filter===first)b.click()});
+  alert('Tumhari pehli pasand "'+first+'" ki news dikha raha hoon. Baaki pasand: '+prefs.interests.slice(1).join(', '))}
+ else alert('Pehle My Preferences mein apni pasand ki categories chuno.')};
+/* per-article actions: save, listen, share, reactions, history */
+var saved=store.get('saved',[]),history=store.get('history',[]),reactions=store.get('reactions',{});
+function renderSaved(){$('tdu-saved-list').innerHTML=saved.length?saved.map(function(s){return '<li><a href="#'+s.id+'">'+esc(s.t)+'</a></li>'}).join(''):'<li>Abhi koi news save nahi hai. Kisi news ke neeche 🔖 Save dabao.</li>'}
+function renderHistory(){$('tdu-history-list').innerHTML=history.length?history.slice(0,20).map(function(s){return '<li><a href="#'+s.id+'">'+esc(s.t)+'</a> <span class="tdu-note">'+esc(s.when)+'</span></li>'}).join(''):'<li>Abhi kuch nahi padha.</li>'}
+function speak(text){if(!('speechSynthesis' in window)){alert('Is browser mein audio nahi chal sakta.');return}
+ speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.rate=.95;speechSynthesis.speak(u)}
+items.forEach(function(it){var bar=document.createElement('div');bar.className='tdu-actions';
+ var isSaved=saved.some(function(s){return s.id===it.id});
+ bar.innerHTML='<button data-a="save" class="'+(isSaved?'on':'')+'">🔖 '+(isSaved?'Saved':'Save')+'</button>'+
+ '<button data-a="listen">🎧 Suno</button><button data-a="share">↗ Share</button>'+
+ '<button data-a="useful">👍 Useful</button><button data-a="important">⭐ Important</button><button data-a="confusing">❓ Samajh nahi aaya</button>';
+ it.appendChild(bar);
+ bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;
+  history=[{id:it.id,t:title(it),when:new Date().toLocaleString('en-IN')}].concat(history.filter(function(h){return h.id!==it.id})).slice(0,50);
+  store.set('history',history);renderHistory();
+  if(a==='save'){if(saved.some(function(s){return s.id===it.id})){saved=saved.filter(function(s){return s.id!==it.id});b.classList.remove('on');b.textContent='🔖 Save'}
+   else{saved.unshift({id:it.id,t:title(it)});b.classList.add('on');b.textContent='🔖 Saved'}store.set('saved',saved);renderSaved();renderDash()}
+  else if(a==='listen'){var ps=[].slice.call(it.querySelectorAll('p')).map(function(p){return p.textContent}).join('. ');speak(title(it)+'. '+ps)}
+  else if(a==='share'){var url=location.href.split('#')[0]+'#'+it.id;
+   if(navigator.share)navigator.share({title:title(it),url:url});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){alert('Link copy ho gaya')})}
+  else{reactions[it.id]=a;store.set('reactions',reactions);
+   [].forEach.call(bar.querySelectorAll('button'),function(x){if(['useful','important','confusing'].indexOf(x.dataset.a)>-1)x.classList.toggle('on',x===b)});renderDash()}
+ })});
+renderSaved();renderHistory();
+/* audio briefing top 5 */
+$('tdu-briefing').onclick=function(){drawer(false);
+ speak('The Daily Update, aaj ki top 5 khabrein. '+items.slice(0,5).map(function(it,i){return (i+1)+'. '+title(it)}).join('. '))};
+/* notifications */
+$('tdu-notify').onclick=function(){drawer(false);
+ if(!('Notification' in window)){alert('Is browser mein notifications support nahi hai.');return}
+ Notification.requestPermission().then(function(p){store.set('notify',p);
+  alert(p==='granted'?'Notifications on ho gayi. Note: website band hone par push bhejne ke liye backend server chahiye, jo abhi nahi hai — website khuli ho tabhi alert milega.':'Notifications allow nahi hui.')})};
+/* story tracker */
+var tracks=store.get('tracks',[]);
+function renderTracks(){$('tdu-track-list').innerHTML=tracks.length?tracks.map(function(q){
+ var n=items.filter(function(it){return it.textContent.toLowerCase().indexOf(q.toLowerCase())>-1}).length;
+ return '<li><b>'+esc(q)+'</b> — '+n+' news mili <button class="tdu-chip" data-q="'+esc(q)+'">Dekho</button></li>'}).join(''):'<li>Abhi koi topic follow nahi kiya.</li>';
+ [].forEach.call($('tdu-track-list').querySelectorAll('button'),function(b){b.onclick=function(){searchFor(b.dataset.q)}})}
+$('tdu-track-form').onsubmit=function(e){e.preventDefault();var q=$('tdu-track-q').value.trim();
+ if(q&&tracks.indexOf(q)<0){tracks.unshift(q);store.set('tracks',tracks);renderTracks()}$('tdu-track-q').value=''};
+renderTracks();
+/* poll */
+var pollOpts=['Technology & AI','Education / CBSE','Creator News','Science & Space','Business & Finance'];
+var vote=store.get('poll',null);
+function renderPoll(){$('tdu-poll').innerHTML=pollOpts.map(function(o){
+ return '<button class="tdu-chip'+(vote===o?' on':'')+'" data-o="'+esc(o)+'">'+esc(o)+(vote===o?' ✓ tumhara vote':'')+'</button>'}).join(' ');
+ [].forEach.call($('tdu-poll').querySelectorAll('button'),function(b){b.onclick=function(){vote=b.dataset.o;store.set('poll',vote);renderPoll();renderDash()}})}
+renderPoll();
+/* public reports + issue tracker */
+var reports=store.get('reports',[]);
+function renderReports(){$('tdu-issues-list').innerHTML=reports.length?reports.map(function(r){
+ return '<li><b>'+esc(r.id)+'</b> · '+esc(r.cat)+' · '+esc(r.loc)+'<br>'+esc(r.desc)+'<br><span class="tdu-note">Status: '+esc(r.status)+' · '+esc(r.when)+'</span></li>'}).join(''):'<li>Abhi koi report nahi bheji.</li>'}
+$('tdu-report-form').onsubmit=function(e){e.preventDefault();
+ var id='TDU-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ var r={id:id,cat:$('tdu-r-cat').value,loc:$('tdu-r-loc').value.trim(),desc:$('tdu-r-desc').value.trim(),
+  evidence:$('tdu-r-evidence').value.trim(),contact:$('tdu-r-contact').value.trim(),status:'Received',when:new Date().toLocaleString('en-IN')};
+ reports.unshift(r);store.set('reports',reports);renderReports();renderDash();
+ var body='Public Report '+id+'%0ACategory: '+encodeURIComponent(r.cat)+'%0ALocation: '+encodeURIComponent(r.loc)+
+  '%0AProblem: '+encodeURIComponent(r.desc)+'%0AEvidence: '+encodeURIComponent(r.evidence||'-')+'%0AContact: '+encodeURIComponent(r.contact||'-');
+ $('tdu-report-out').innerHTML='✅ Report mil gayi. Tumhari Report ID: <b>'+id+'</b> — ise sambhal kar rakho. '+
+  '<a href="mailto:chiku7113@muse.ai?subject='+encodeURIComponent('Public Report '+id)+'&body='+body+'"><b>Email se report bhejo (verification ke liye zaroori)</b></a>';
+ e.target.reset()};
+renderReports();
+/* sources + coverage */
+var src={},cov={};
+items.forEach(function(it){cov[it.dataset.cat]=(cov[it.dataset.cat]||0)+1;
+ var a=it.querySelector('a.readmore');if(a){try{var d=new URL(a.href).hostname.replace(/^www\./,'');src[d]=(src[d]||0)+1}catch(e){}}});
+$('tdu-source-list').innerHTML=Object.keys(src).sort(function(a,b){return src[b]-src[a]}).slice(0,15)
+ .map(function(d){return '<li>'+esc(d)+' — '+src[d]+' news</li>'}).join('');
+$('tdu-coverage-list').innerHTML=Object.keys(cov).sort(function(a,b){return cov[b]-cov[a]})
+ .map(function(c){return '<li>'+esc(c)+' — '+cov[c]+' news</li>'}).join('');
+/* dashboard + data controls */
+function renderDash(){var el=$('tdu-dash');if(!el)return;
+ el.innerHTML='<p>🔖 Saved news: <b>'+saved.length+'</b> · 🕘 Padhi hui: <b>'+history.length+'</b> · '+
+ '👍 Reactions: <b>'+Object.keys(reactions).length+'</b> · 📌 Followed topics: <b>'+tracks.length+'</b> · '+
+ '📣 Reports: <b>'+reports.length+'</b> · 🗳️ Poll vote: <b>'+esc(vote||'nahi diya')+'</b></p>'}
+renderDash();
+$('tdu-export').onclick=function(){var data={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+ if(k.indexOf('tdu_')===0)data[k]=localStorage.getItem(k)}
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='the-daily-update-my-data.json';a.click()};
+$('tdu-wipe').onclick=function(){if(confirm('Pakka? Saved news, history, pasand sab delete ho jayega.')){
+ Object.keys(localStorage).filter(function(k){return k.indexOf('tdu_')===0}).forEach(function(k){localStorage.removeItem(k)});location.reload()}};
+/* feedback */
+$('tdu-feedback-form').onsubmit=function(e){e.preventDefault();
+ location.href='mailto:chiku7113@muse.ai?subject='+encodeURIComponent('The Daily Update — '+$('tdu-f-type').value)+
+ '&body='+encodeURIComponent($('tdu-f-msg').value)};
+})();
+</script>
 
 </main>
 
