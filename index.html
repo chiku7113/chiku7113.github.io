@@ -1147,6 +1147,104 @@ document.addEventListener('click',function(e){
 },true);
 })();
 </script>
+<!-- TDU v5: full clean redesign, no floating bar, only working options -->
+<style>
+#tdu-bar,.topbar,body>nav,#tdu-onboard,#tdu-profile{display:none!important}
+:root{--accent:#b91c1c}
+body{font-size:16px}
+.wrap{max-width:880px;padding:0 20px}
+.masthead{display:none}
+#tdu-header{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:2px solid var(--ink)}
+#tdu-header .hin{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+#tdu-header .brand{font-family:'Playfair Display',serif;font-weight:800;font-size:26px;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}
+#tdu-header .brand span{color:var(--accent)}
+#tdu-header .sp{flex:1}
+.hbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hbtn:hover{border-color:var(--accent);color:var(--accent)}
+.hbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tdu-h-lang{width:auto;border-radius:999px;padding:0 14px;font-weight:700;font-size:13px}
+main{padding:26px 0 10px}
+.section-head{border:0;margin:0 0 6px;padding:0}
+.section-head h2{font-size:30px}
+.section-head .when{color:var(--muted);font-size:13px}
+#updated-label{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.filters{top:65px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+#news-search{max-width:100%;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.fbtn{border-radius:999px;font-size:13px}
+.fbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.fbtn.active span{color:#fff}
+.news-item{padding:26px 0}
+.news-item .meta{margin-bottom:6px}
+.news-item .ndate{color:var(--muted);font-size:12.5px}
+.news-item h3{font-size:clamp(21px,3.6vw,27px);margin-bottom:8px}
+.news-item p.summary{font-size:15.5px;line-height:1.6}
+.photos{margin:14px 0 6px;gap:10px}
+.photos img{height:220px;border-radius:14px}
+.tdu-readmore{font-size:12.5px;margin-top:12px}
+.tdu-actions{gap:4px;margin-top:6px;padding-top:6px}
+.tdu-actions button{width:40px;height:40px;border-radius:50%}
+#show-more{display:block;margin:30px auto;border-radius:999px}
+.tdu-box{border:1px solid var(--line);border-radius:14px;padding:22px}
+.channel{border:1px solid var(--line);border-radius:14px;padding:18px}
+.tdu-drawer{width:min(320px,88vw);padding:26px 22px}
+.tdu-drawer a,.tdu-drawer button.link{padding:13px 4px;font-size:15px}
+footer{border-top:2px solid var(--ink);margin-top:50px;padding:26px 0 40px}
+@media(max-width:640px){#tdu-header .brand{font-size:21px}.photos img{height:200px}
+ .news-item{padding:22px 0}main{padding-top:18px}}
+</style>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function lang(){try{return JSON.parse(localStorage.getItem('tdu_lang')||'"en"')}catch(e){return 'en'}}
+var ICON={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>',
+type:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>'};
+function svg(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>'}
+var header=document.createElement('header');header.id='tdu-header';
+header.innerHTML='<div class="hin">'
+ +'<button class="hbtn" id="tdu-h-menu" aria-label="Menu" title="Menu">'+svg('menu')+'</button>'
+ +'<div class="brand" id="tdu-h-brand">The Daily <span>Update</span></div><div class="sp"></div>'
+ +'<button class="hbtn" id="tdu-h-search" aria-label="Search" title="Search">'+svg('search')+'</button>'
+ +'<button class="hbtn" id="tdu-h-type" aria-label="Text size" title="Text size">'+svg('type')+'</button>'
+ +'<button class="hbtn" id="tdu-h-dark" aria-label="Dark mode" title="Dark mode">'+svg('moon')+'</button>'
+ +'<button class="hbtn" id="tdu-h-lang" aria-label="Language"></button></div>';
+document.body.insertBefore(header,document.body.firstChild);
+function langLabel(){$('tdu-h-lang').textContent=lang()==='hi'?'English':'हिन्दी'}
+langLabel();
+function barClick(a){var b=document.querySelector('#tdu-bar [data-bar="'+a+'"]');if(b)b.click()}
+$('tdu-h-menu').onclick=function(){barClick('menu')};
+$('tdu-h-dark').onclick=function(){barClick('moon')};
+$('tdu-h-type').onclick=function(){barClick('type')};
+$('tdu-h-search').onclick=function(){if(window.tduShowView)tduShowView('home');
+ setTimeout(function(){var s=$('news-search');if(s){s.scrollIntoView({block:'center'});s.focus()}},80)};
+$('tdu-h-brand').onclick=function(){if(window.tduShowView)tduShowView('home')};
+$('tdu-h-lang').onclick=function(){var t=$(lang()==='hi'?'tdu-lang-en':'tdu-lang-hi');
+ if(t)t.click();setTimeout(langLabel,60)};
+/* remove options that do not truly work yet: preferences, notifications, briefing */
+function pruneMenu(){[12,13,14].forEach(function(i){
+ var el=document.querySelector('#tdu-menu-links [data-menu="'+i+'"]');
+ if(el)el.style.display='none'})}
+pruneMenu();
+var ml=$('tdu-menu-links');
+if(ml)new MutationObserver(pruneMenu).observe(ml,{childList:true});
+/* listen icon only where real audio exists */
+fetch('audio-manifest.json',{cache:'no-cache'}).then(function(r){return r.json()})
+ .then(function(m){document.querySelectorAll('.news-item').forEach(function(it){
+  var b=it.querySelector('[data-a="listen"]');
+  if(b&&!m[it.id])b.style.display='none'})}).catch(function(){});
+/* podcast/channels/school reachable from menu */
+function addViews(){var ml2=$('tdu-menu-links');if(!ml2||$('tdu-extra-views'))return;
+ var d=document.createElement('div');d.id='tdu-extra-views';
+ d.innerHTML='<a href="#podcast"><span>Podcast</span></a><a href="#channels"><span>Faceless Channels</span></a><a href="#school"><span>School / CBSE</span></a>';
+ ml2.appendChild(d);
+ d.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+  var dr=$('tdu-drawer'),sc=$('tdu-scrim');if(dr)dr.classList.remove('open');if(sc)sc.classList.remove('open')})})}
+addViews();
+if(ml)new MutationObserver(addViews).observe(ml,{childList:true});
+})();
+</script>
 </main>
 
 <footer>
