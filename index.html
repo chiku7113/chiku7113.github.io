@@ -1010,13 +1010,14 @@ $('tdu-ob-en').onclick=function(){setLang('en')};$('tdu-ob-hi').onclick=function
 /* translate dynamic English bits from the original page script */
 var dynObs=new MutationObserver(function(){
  var sm=$('show-more');if(sm){var m=sm.textContent.match(/\((\d+) remaining\)/);
-  if(m)sm.textContent=(lang==='hi'?'और समाचार दिखाएँ':'Show More News')+' ('+m[1]+(lang==='hi'?' शेष':' remaining')+')'}
+  if(m){var nt=(lang==='hi'?'और समाचार दिखाएँ':'Show More News')+' ('+m[1]+(lang==='hi'?' शेष':' remaining')+')';if(sm.textContent!==nt)sm.textContent=nt}}
  var ul=$('updated-label');if(ul&&lang==='hi'&&ul.textContent.indexOf('Updated')===0){
-  ul.textContent=ul.textContent.replace('Updated just now','अभी अद्यतन हुआ')
+  var nu=ul.textContent.replace('Updated just now','अभी अद्यतन हुआ')
    .replace(/Updated (\d+) minutes? ago/,'$1 मिनट पहले अद्यतन हुआ')
    .replace(/Updated (\d+) hours? ago/,'$1 घंटे पहले अद्यतन हुआ')
    .replace('Will be updated again tomorrow (26 December) after 12:15 PM IST, then every 3 hours',
-    'अगला अद्यतन कल (26 दिसंबर) दोपहर 12:15 IST के बाद होगा, फिर हर 3 घंटे में')}});
+    'अगला अद्यतन कल (26 दिसंबर) दोपहर 12:15 IST के बाद होगा, फिर हर 3 घंटे में');
+  if(ul.textContent!==nu)ul.textContent=nu}});
 var smEl=$('show-more'),ulEl=$('updated-label');
 if(smEl)dynObs.observe(smEl,{childList:true});if(ulEl)dynObs.observe(ulEl,{childList:true});
 applyLang();
