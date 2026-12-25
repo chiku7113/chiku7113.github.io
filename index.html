@@ -1223,7 +1223,7 @@ $('tdu-h-brand').onclick=function(){if(window.tduShowView)tduShowView('home')};
 $('tdu-h-lang').onclick=function(){var t=$(lang()==='hi'?'tdu-lang-en':'tdu-lang-hi');
  if(t)t.click();setTimeout(langLabel,60)};
 /* remove options that do not truly work yet: preferences, notifications, briefing */
-function pruneMenu(){[12,13,14].forEach(function(i){
+function pruneMenu(){[1,12,13,14].forEach(function(i){
  var el=document.querySelector('#tdu-menu-links [data-menu="'+i+'"]');
  if(el)el.style.display='none'})}
 pruneMenu();
