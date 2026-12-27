@@ -1418,7 +1418,7 @@ var dynObs=new MutationObserver(function(){
   var nu=ul.textContent.replace('Updated just now','अभी अद्यतन हुआ')
    .replace(/Updated (\d+) minutes? ago/,'$1 मिनट पहले अद्यतन हुआ')
    .replace(/Updated (\d+) hours? ago/,'$1 घंटे पहले अद्यतन हुआ')
-   .replace('Will be updated again tomorrow (26 December) after 12:15 PM IST, then every 3 hours',
+   .replace('Will be updated again in about 3 hours',
     'अगला अद्यतन कल (26 दिसंबर) दोपहर 12:15 IST के बाद होगा, फिर हर 3 घंटे में');
   if(ul.textContent!==nu)ul.textContent=nu}});
 var smEl=$('show-more'),ulEl=$('updated-label');
@@ -1661,7 +1661,7 @@ if(ml)new MutationObserver(addViews).observe(ml,{childList:true});
     function ago(){var m=Math.max(0,Math.round((Date.now()-t)/60000));var txt;
       if(m<1)txt='Updated just now';else if(m<60)txt='Updated '+m+' minute'+(m>1?'s':'')+' ago';
       else{var h=Math.round(m/60);txt='Updated '+h+' hour'+(h>1?'s':'')+' ago';}
-      el.textContent=txt+' \u00b7 Will be updated again tomorrow (26 December) after 12:15 PM IST, then every 3 hours';}
+      el.textContent=txt+' \u00b7 Will be updated again in about 3 hours';}
     ago();setInterval(ago,60000);}
   var items=[].slice.call(document.querySelectorAll('.news-item'));
   var btns=[].slice.call(document.querySelectorAll('.fbtn'));
